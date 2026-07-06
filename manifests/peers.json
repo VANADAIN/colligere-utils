@@ -1,0 +1,15 @@
+{
+  "app_id": "colligere-utils.peers",
+  "name": "Colligere Utils Peers",
+  "permissions": [
+    {
+      "method": "peers.list"
+    },
+    {
+      "method": "peers.show"
+    },
+    {
+      "method": "peers.remove"
+    }
+  ]
+}

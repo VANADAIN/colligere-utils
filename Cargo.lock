@@ -7,12 +7,14 @@ name = "colligere-utils"
 version = "0.1.0"
 dependencies = [
  "colligerenet-sdk",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
 name = "colligerenet-api"
 version = "0.1.0"
-source = "git+ssh://git@github.com/VANADAIN/colligerenet.git#a34053a2e0954467680f5fabad3354fda638fd50"
+source = "git+ssh://git@github.com/VANADAIN/colligerenet.git#814a77ee4726f7af6d12c8ed7fa3c52f9b25d374"
 dependencies = [
  "serde",
  "serde_json",
@@ -21,7 +23,7 @@ dependencies = [
 [[package]]
 name = "colligerenet-sdk"
 version = "0.1.0"
-source = "git+ssh://git@github.com/VANADAIN/colligerenet-sdk.git#d87cdbf23546321999e1adf8ac7f89b0b769ec3a"
+source = "git+ssh://git@github.com/VANADAIN/colligerenet-sdk.git#e68d2cbfc9c40bfd5f676543d211aa9d3de6c795"
 dependencies = [
  "colligerenet-api",
  "serde",

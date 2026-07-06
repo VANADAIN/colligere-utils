@@ -10,6 +10,15 @@
     },
     {
       "method": "events.subscribe"
+    },
+    {
+      "method": "remote.services.request"
+    },
+    {
+      "method": "peers.list"
+    },
+    {
+      "method": "peers.show"
     }
   ]
 }

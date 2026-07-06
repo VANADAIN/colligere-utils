@@ -13,6 +13,15 @@
     },
     {
       "method": "services.request"
+    },
+    {
+      "method": "remote.services.request"
+    },
+    {
+      "method": "peers.list"
+    },
+    {
+      "method": "peers.show"
     }
   ]
 }
