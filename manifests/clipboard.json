@@ -1,0 +1,15 @@
+{
+  "app_id": "colligere-utils.clipboard",
+  "name": "Colligere Utils Clipboard",
+  "permissions": [
+    {
+      "method": "clipboard.publish"
+    },
+    {
+      "method": "clipboard.get"
+    },
+    {
+      "method": "events.subscribe"
+    }
+  ]
+}

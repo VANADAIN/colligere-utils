@@ -2,6 +2,8 @@ use std::env;
 
 use colligerenet_sdk::Client;
 
+const APP_ID: &str = "colligere-utils.clipboard";
+
 fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     let mut args = env::args().skip(1).collect::<Vec<_>>();
     let Some(command) = args.first().cloned() else {
@@ -10,7 +12,7 @@ fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     };
     args.remove(0);
 
-    let mut client = Client::connect_default()?;
+    let mut client = Client::connect_default(APP_ID)?;
 
     match command.as_str() {
         "publish" => {

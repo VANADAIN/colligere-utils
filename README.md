@@ -4,9 +4,12 @@ Simple apps for testing ColligereNet as a framework.
 
 ## Prerequisite
 
-Start the local ColligereNet daemon API server from the `colligere` repository:
+Grant the utility app manifests from the `colligere` repository, then start the
+local ColligereNet daemon API server:
 
 ```sh
+make run-daemon ARGS="apps grant ../colligere-utils/manifests/datetime-status.json"
+make run-daemon ARGS="apps grant ../colligere-utils/manifests/clipboard.json"
 make daemon-api
 ```
 
