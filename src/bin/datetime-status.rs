@@ -1,12 +1,12 @@
 use std::env;
 use std::process::Command;
+use std::time::{SystemTime, UNIX_EPOCH};
 
 use colligerenet_sdk::Client;
 use serde::Deserialize;
 use serde_json::json;
 
 const APP_ID: &str = "colligere-utils.datetime-status";
-const LOCAL_METHOD: &str = "datetime.status";
 const SERVICE: &str = "colligere.datetime.v1";
 const ACTION_STATUS: &str = "status";
 
@@ -30,15 +30,17 @@ fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         }
     }
 
-    let mut client = Client::connect_default(APP_ID)?;
     let status = match peer {
-        Some(peer) => client.request_peer_service::<DatetimeStatus>(
-            peer,
-            SERVICE,
-            ACTION_STATUS,
-            json!({}),
-        )?,
-        None => client.call(LOCAL_METHOD, None)?,
+        Some(peer) => {
+            let mut client = Client::connect_default(APP_ID)?;
+            client.request_peer_service::<DatetimeStatus>(
+                peer,
+                SERVICE,
+                ACTION_STATUS,
+                json!({}),
+            )?
+        }
+        None => local_status(),
     };
 
     println!("node: {}", status.node_id);
@@ -50,6 +52,21 @@ fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     println!("timezone: {}", status.timezone);
 
     Ok(())
+}
+
+fn local_status() -> DatetimeStatus {
+    DatetimeStatus {
+        node_id: "local".to_owned(),
+        unix_seconds: unix_seconds(),
+        timezone: env::var("TZ").unwrap_or_else(|_| "local".to_owned()),
+    }
+}
+
+fn unix_seconds() -> u64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|duration| duration.as_secs())
+        .unwrap_or_default()
 }
 
 fn format_unix_seconds(unix_seconds: u64) -> String {

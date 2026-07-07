@@ -3,18 +3,6 @@
   "name": "Colligere Utils Datetime Status",
   "permissions": [
     {
-      "method": "datetime.status"
-    },
-    {
-      "method": "devices.list"
-    },
-    {
-      "method": "adapters.list"
-    },
-    {
-      "method": "services.request"
-    },
-    {
       "method": "remote.services.request"
     },
     {

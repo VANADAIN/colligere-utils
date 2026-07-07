@@ -3,15 +3,6 @@
   "name": "Colligere Utils Clipboard",
   "permissions": [
     {
-      "method": "clipboard.publish"
-    },
-    {
-      "method": "clipboard.get"
-    },
-    {
-      "method": "events.subscribe"
-    },
-    {
       "method": "remote.services.request"
     },
     {
