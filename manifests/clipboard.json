@@ -3,7 +3,10 @@
   "name": "Colligere Utils Clipboard",
   "permissions": [
     {
-      "method": "remote.services.request"
+      "method": "remote.services.request",
+      "service": "colligere.clipboard.v1",
+      "actions": ["set", "get"],
+      "peers": "trusted"
     },
     {
       "method": "peers.list"

@@ -3,7 +3,10 @@
   "name": "Colligere Utils Datetime Status",
   "permissions": [
     {
-      "method": "remote.services.request"
+      "method": "remote.services.request",
+      "service": "colligere.datetime.v1",
+      "actions": ["status"],
+      "peers": "trusted"
     },
     {
       "method": "peers.list"
